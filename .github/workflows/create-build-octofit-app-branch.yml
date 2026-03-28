@@ -1,0 +1,28 @@
+name: Create build-octofit-app branch
+
+on:
+  push:
+    branches:
+      - "copilot/build-octofit-app"
+
+permissions:
+  contents: write
+
+jobs:
+  create-branch:
+    name: Create and publish build-octofit-app branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create and push build-octofit-app branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b build-octofit-app
+          git push origin build-octofit-app --force
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
